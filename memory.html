@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Game</title>
+    <style>
+        body { background: #020406; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .grid { display: grid; grid-template-columns: repeat(2, 100px); gap: 15px; }
+        .box { width: 100px; height: 100px; background: #0d1117; border: 2px solid #21262d; border-radius: 10px; cursor: pointer; }
+        .active { background: #58a6ff; box-shadow: 0 0 20px #58a6ff; }
+    </style>
+</head>
+<body>
+    <h3 id="status">O'yinni boshlash uchun katakni bosing</h3>
+    <div class="grid">
+        <div class="box" id="b1" onclick="check(1)"></div>
+        <div class="box" id="b2" onclick="check(2)"></div>
+    </div>
+<script>
+    let seq = [1, 2, 1], userSeq = [];
+    function flash(id) {
+        document.getElementById('b'+id).classList.add('active');
+        setTimeout(() => document.getElementById('b'+id).classList.remove('active'), 500);
+    }
+    function check(id) {
+        flash(id); userSeq.push(id);
+        if(userSeq.length === seq.length) {
+            if(JSON.stringify(userSeq) === JSON.stringify(seq)) { document.getElementById('status').innerText = "🎉 To'g'ri!"; }
+            else { document.getElementById('status').innerText = "❌ Yutqazdingiz!"; }
+        }
+    }
+</script>
+</body>
+</html>
